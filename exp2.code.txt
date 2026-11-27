@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Blog - Dark Mode Toggle</title>
+  <style>
+    /* Requirement 2: Define colours as CSS variables inside :root */
+    :root {
+      --bg: #f4f6f9;
+      --text: #1e293b;
+      --card: #ffffff;
+      --accent: #2563eb;
+    }
+
+    /* Requirement 3: Second set of values under body.dark */
+    body.dark {
+      --bg: #121212;
+      --text: #f1f5f9;
+      --card: #1e1e1e;
+      --accent: #60a5fa;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      transition: background-color 0.3s ease, color 0.3s ease;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 650px;
+      margin: 0 auto;
+    }
+
+    /* Top Bar Styling */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 0 25px 0;
+    }
+
+    header h1 {
+      font-size: 1.5rem;
+      font-weight: 700;
+    }
+
+    #theme-toggle {
+      background-color: transparent;
+      color: var(--accent);
+      border: 1.5px solid var(--accent);
+      padding: 8px 18px;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    #theme-toggle:hover {
+      background-color: var(--accent);
+      color: var(--card);
+    }
+
+    /* Blog Post Cards Styling */
+    .card {
+      background-color: var(--card);
+      border-radius: 10px;
+      padding: 22px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+      transition: background-color 0.3s ease;
+    }
+
+    .card h2 {
+      color: var(--accent);
+      font-size: 1.2rem;
+      margin-bottom: 6px;
+    }
+
+    .card .date {
+      font-size: 0.85rem;
+      opacity: 0.7;
+      margin-bottom: 12px;
+    }
+
+    .card p {
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- Requirement 1: Top bar with title and button -->
+    <header>
+      <h1>My Blog</h1>
+      <button id="theme-toggle">Dark mode</button>
+    </header>
+
+    <!-- Requirement 1: Two blog post cards -->
+    <main>
+      <article class="card">
+        <h2>Learning HTML the Easy Way</h2>
+        <div class="date">12 Nov 2026 &bull; 3 min read</div>
+        <p>HTML gives structure to a web page. Start with headings, paragraphs and lists, then slowly add images and links.</p>
+      </article>
+
+      <article class="card">
+        <h2>Why CSS Variables Are Useful</h2>
+        <div class="date">8 Nov 2026 &bull; 4 min read</div>
+        <p>With CSS variables you can change the colours of a whole website by editing only a few lines.</p>
+      </article>
+    </main>
+  </div>
+
+  <script>
+    const toggleBtn = document.getElementById('theme-toggle');
+    const body = document.body;
+
+    // Requirement 5: Apply saved theme on page load/refresh
+    const savedTheme = localStorage.getItem('blog-theme');
+    if (savedTheme === 'dark') {
+      body.classList.add('dark');
+      toggleBtn.textContent = 'Light mode';
+    }
+
+    // Requirement 4 & 5: Toggle class, update button text, and save to localStorage
+    toggleBtn.addEventListener('click', () => {
+      body.classList.toggle('dark');
+      
+      if (body.classList.contains('dark')) {
+        toggleBtn.textContent = 'Light mode';
+        localStorage.setItem('blog-theme', 'dark');
+      } else {
+        toggleBtn.textContent = 'Dark mode';
+        localStorage.setItem('blog-theme', 'light');
+      }
+    });
+  </script>
+
+</body>
+</html>
